@@ -77,6 +77,17 @@ Alle Daten sind erfunden, die Demo gibt keine Beratung.
 Weiter unten: fünf weitere Abschnitte (**🔬 Experiment 2 bis 6**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/stammbaum-abstaende-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Aus den Unterschieden zwischen Arten soll ihr Stammbaum erschlossen werden. Die naheliegende Regel fasst zuerst die beiden ähnlichsten zusammen. Sie kann irren: Zwei Arten, die sich wenig verändert haben, sehen einander ähnlich, auch wenn sie nicht enger verwandt sind. Das Verfahren **Neighbor-Joining** berücksichtigt deshalb auch, wie weit jede Art von allen anderen entfernt ist. Verändern sich alle Arten gleich schnell und sind die Abstände genau, liegt auch die einfache Regel richtig. Die Demo erfindet Stammbäume, deren wahre Form bekannt ist, lässt beide Verfahren raten und zeigt, wie oft sie richtig liegen und wie weit ein falscher Baum daneben ist. Alle Daten sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/stammbaum-abstaende-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 _kern = EV.kernbotschaft()
 if _kern:
     st.info("**Kernbotschaft.** " + _kern)
@@ -269,6 +280,24 @@ if _grenzen:
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/stammbaum-abstaende-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Arten mit Abständen $d_{ij}$, exakt oder gestört. Gesucht sind die Splits des Stammbaums: die Aufteilungen der Arten, die seine inneren Kanten erzeugen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $d_{ij}$ | Abstand der Arten $i$ und $j$ |
+| $S_i$ | Summe der Abstände der Gruppe $i$ zu allen anderen |
+| $r$ | Zahl der Gruppen im aktuellen Schritt |
+| $Q_{ij}$ | Auswahlkriterium von Neighbor-Joining; das Paar mit dem kleinsten Wert wird verbunden |
+| $\ell_{\min}$ | Länge der kürzesten Kante des Baums |
+| $R$ | Zahl der Läufe |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/stammbaum-abstaende-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** $n$ Arten mit Abständen $d_{ij}$ (Blattabstände eines unbekannten Baums, exakt oder gestört). **Gesucht:** die Menge der Splits des Baums; ein Baum mit $n$ Blättern hat $n-3$ innere Kanten.
