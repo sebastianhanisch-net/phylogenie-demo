@@ -1,8 +1,8 @@
 """Der kleinste Fall: vier Arten A, B, C, D (Handbeispiel von Hand nachrechenbar, exakt in Brüchen).
 
 Wahrer Baum mit der Topologie AB|CD: lange Äste der Länge p an A und C, kurze Äste der Länge q an B und D, die innere Kante hat die Länge i. Daraus folgen
-AB = CD = p + q, AC = 2p + i, BD = 2q + i, AD = BC = p + q + i. Die Abstände sind exakt additiv (Vierpunktbedingung erfüllt), also findet NJ den Baum;
-UPGMA verbindet zuerst das Paar mit dem kleinsten Abstand und liegt falsch genau dann, wenn |p − q| > i (bei Gleichheit entscheidet das Los)."""
+AB = CD = p + q, AC = 2p + m, BD = 2q + m, AD = BC = p + q + m (innere Kante m, im Code `i`). Die Abstände sind exakt additiv (Vierpunktbedingung erfüllt), also findet NJ den Baum;
+UPGMA verbindet zuerst das Paar mit dem kleinsten Abstand und liegt falsch genau dann, wenn |p − q| > m (bei Gleichheit entscheidet das Los)."""
 
 from dataclasses import dataclass
 from fractions import Fraction
@@ -39,7 +39,7 @@ class Kleinfall:
 
     @property
     def regel_falsch(self) -> bool:
-        """Die Regel „UPGMA falsch genau dann, wenn |p − q| > i“."""
+        """Die Regel „UPGMA falsch genau dann, wenn |p − q| > m“."""
         return abs(self.p - self.q) > self.i
 
     @property

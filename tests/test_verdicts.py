@@ -102,18 +102,18 @@ def test_vierpunkt_ohne_toleranz_satz_nur_bei_verrauschten_daten():
 def test_kleinfall_upgma_falsch_h1():
     kind, text = ev.verdict_kleinfall(kleinfall(F(1), F(1, 10), F(1, 10)))
     assert kind == "warning"
-    for erwartet in ("|p − q| = 0,90 gegen i = 0,10", "|p − q| > i", "verbindet zuerst BD (kleinster Abstand 0,30) und liegt falsch", "kleinster Q-Wert −4,80 bei AB oder CD", "findet AB|CD"):
+    for erwartet in ("|p − q| = 0,90 gegen m = 0,10", "|p − q| > m", "verbindet zuerst BD (kleinster Abstand 0,30) und liegt falsch", "kleinster Q-Wert −4,80 bei AB oder CD", "findet AB|CD"):
         assert erwartet in text, erwartet
 
 
 def test_kleinfall_upgma_richtig():
     kind, text = ev.verdict_kleinfall(kleinfall(F(1), F(1, 10), F(1)))
-    assert kind == "success" and "|p − q| < i" in text and "verbindet zuerst AB oder CD (kleinster Abstand 1,10) und liegt richtig" in text and "keinen Unterschied" in text
+    assert kind == "success" and "|p − q| < m" in text and "verbindet zuerst AB oder CD (kleinster Abstand 1,10) und liegt richtig" in text and "keinen Unterschied" in text
 
 
 def test_kleinfall_gleichstand():
     kind, text = ev.verdict_kleinfall(kleinfall(F(1), F(1, 2), F(1, 2)))
-    assert kind == "info" and "|p − q| = 0,50 gegen i = 0,50: |p − q| = i, Gleichstand zwischen AB oder BD oder CD" in text and "je nach Los" in text
+    assert kind == "info" and "|p − q| = 0,50 gegen m = 0,50: |p − q| = m, Gleichstand zwischen AB oder BD oder CD" in text and "je nach Los" in text
 
 
 # ---------------------------------------------------------------------------------------------------------------------- Raster, Streuung, Fehlerrand

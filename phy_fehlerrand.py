@@ -1,6 +1,6 @@
 """Wie viel Fehler in den Abständen verträgt Neighbor-Joining? Vier Arten (Rand exakt in Brüchen) und Zufallsbäume mit Fehlern in jeder Entfernung.
 
-Aus der Literatur (Atteson; Lesestufe: Zusammenfassung gelesen): NJ findet die richtige Topologie, wenn jeder Abstand um weniger als die Hälfte der kürzesten Astlänge vom wahren
+Nach Atteson (1999, hier nach Mihaescu, Levy und Pachter, arXiv cs/0602041): NJ findet die richtige Topologie, wenn jeder Abstand um weniger als die Hälfte der kürzesten Astlänge vom wahren
 Wert abweicht. Hier wird das nur geprüft, nicht bewiesen: in einem gezielt gebauten Vier-Arten-Fall und an Zufallsbäumen mit Fehlern der Größe e × (kürzester Ast) mit zufälligem Vorzeichen."""
 
 from dataclasses import dataclass
@@ -18,7 +18,7 @@ WAHRER_SPLIT = frozenset({0b1100})   # AB|CD, ohne Blatt A geschrieben
 
 
 def vier_arten_rand(e):
-    """Vier Arten, innere Kante i = 1, Äste 3 (A), 2 (B), 3 (C), 2 (D); der Fehler e wird gezielt gegen den wahren Baum gelegt:
+    """Vier Arten, innere Kante m = 1, Äste 3 (A), 2 (B), 3 (C), 2 (D); der Fehler e wird gezielt gegen den wahren Baum gelegt:
     AB und CD um +e, AC und BD um −e. Gibt (Kandidaten des ersten Schritts, Ausgänge: {True} richtig, {False} falsch, beide bei Gleichstand)."""
     e = Fraction(e)
     wahr = {(0, 1): 5, (2, 3): 5, (0, 2): 7, (1, 3): 5, (0, 3): 6, (1, 2): 6}

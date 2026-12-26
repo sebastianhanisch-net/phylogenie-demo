@@ -170,7 +170,7 @@ def test_fehlerrand_im_readme():
     assert "in 0 von 300 falsch bei allen fünf Stufen von e = 0,1 bis 0,55, in 2 bei 0,7, in 15 bei 0,85, in 20 bei 1,0, in 47 bei 1,5" in README
     assert ev.LAEUFE_ZUFALLSBAUM == 300 and ev.N_ZUFALLSBAUM == 8
     assert (f"{ev.prozent(falsch[1.0] / 300)}", f"{ev.prozent(falsch[1.5] / 300)}") == ("6,7 %", "15,7 %")
-    assert "weniger als beim gezielten Fehler (20 von 300 = 6,7 % bei e = 1,0, 47 von 300 = 15,7 % bei e = 1,5)" in README
+    assert "mit zufälligem Vorzeichen bleiben auch darüber die meisten Bäume richtig (falsch 20 von 300 = 6,7 % bei e = 1,0, 47 von 300 = 15,7 % bei e = 1,5)" in README
 
 
 def test_vier_arten_fall_des_fehlerrands_ist_der_baum_mit_aesten_3_2_3_2_und_innerer_kante_1():
@@ -198,9 +198,10 @@ def test_feste_zahlen_der_app_texte():
     assert BELEGT_AB_SE == 2.0 and "mindestens 2 Standardfehler" in APP
 
 
-def test_app_und_readme_nennen_jede_literaturaussage_mit_lesestufe_und_keine_neuheit():
+def test_app_und_readme_nennen_die_gelesene_quelle_der_literaturaussagen_und_keine_neuheit():
     for text in (APP, README):
-        assert "Lesestufe K" in text and "Zusammenfassung" in text
+        assert "Atteson" in text and "Mihaescu" in text and "Pachter und Sturmfels" in text
+        assert "Lesestufe" not in text and "Zusammenfassung gelesen" not in text
         for verboten in (r"\bträgt\b", r"\btragen\b", r"\bSchwanz\b", r"Gestalt", r"läuft lokal", r"neu in der Literatur", r"erstmals"):
             assert not re.search(verboten, text), verboten
     assert "Zufalls-Seed" in APP and "Saatwert" not in APP + README

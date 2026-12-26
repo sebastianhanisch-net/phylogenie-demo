@@ -255,16 +255,16 @@ def verdict_vierpunkt(z: Zelle, v: Vierpunkt):
 
 def verdict_kleinfall(k):
     p, q, i = float(k.p), float(k.q), float(k.i)
-    rel = f"|p − q| = {dz(abs(p - q))} gegen i = {dz(i)}"
+    rel = f"|p − q| = {dz(abs(p - q))} gegen m = {dz(i)}"
     erster = " oder ".join(paarname(x) for x in k.upgma_kandidaten)
     nj_erster = " oder ".join(paarname(x) for x in k.nj_kandidaten)
     qmin = min(k.nj_Q.values())
     nj_text = f"NJ (kleinster Q-Wert {dz(float(qmin))} bei {nj_erster}) findet AB|CD" if k.nj_ausgaenge == {True} else "NJ liegt falsch"
     if k.upgma_status == "falsch":
-        return "warning", f"{rel}: |p − q| > i, UPGMA verbindet zuerst {erster} (kleinster Abstand {dz(float(k.upgma_kleinster))}) und liegt falsch; {nj_text}."
+        return "warning", f"{rel}: |p − q| > m, UPGMA verbindet zuerst {erster} (kleinster Abstand {dz(float(k.upgma_kleinster))}) und liegt falsch; {nj_text}."
     if k.upgma_status == "richtig":
-        return "success", f"{rel}: |p − q| < i, UPGMA verbindet zuerst {erster} (kleinster Abstand {dz(float(k.upgma_kleinster))}) und liegt richtig; {nj_text}. Hier gibt es keinen Unterschied."
-    return "info", f"{rel}: |p − q| = i, Gleichstand zwischen {erster}: je nach Los liegt UPGMA richtig oder falsch; {nj_text}."
+        return "success", f"{rel}: |p − q| < m, UPGMA verbindet zuerst {erster} (kleinster Abstand {dz(float(k.upgma_kleinster))}) und liegt richtig; {nj_text}. Hier gibt es keinen Unterschied."
+    return "info", f"{rel}: |p − q| = m, Gleichstand zwischen {erster}: je nach Los liegt UPGMA richtig oder falsch; {nj_text}."
 
 
 def verdict_raster(zeilen):
@@ -343,7 +343,7 @@ def verdict_fehlerrand(e: float, f, vier=None):
     se = se_anteil(f.falsch, R)
     grenze = "unter" if e < C.ATTESON_GRENZE else ("genau auf" if e == C.ATTESON_GRENZE else "über")
     kopf = (f"Fehler ±{dz(e, 2)} × kürzester Ast ({grenze} der Grenze 0,5 der Literatur), n = {N_ZUFALLSBAUM}, {ganz(R)} Zufallsbäume (gleichverteilte Topologie, Äste Exp), Vorzeichen zufällig je Paar:")
-    return "info", f"{kopf} NJ liegt in {ganz(f.falsch)} von {ganz(R)} Läufen falsch (Anteil {dz(f.falsch / R, 3)}, SE {dz(se, 3)}). Das ist ein Zufallsfehler, kein gezielter Gegner; der gezielte Vier-Arten-Fall steht in der Tabelle darunter."
+    return "info", f"{kopf} NJ liegt in {ganz(f.falsch)} von {ganz(R)} Läufen falsch (Anteil {dz(f.falsch / R, 3)}, SE {dz(se, 3)}). Das ist ein Zufallsfehler, kein gezielter Gegner; der gezielte Vier-Arten-Fall steht in der Tabelle darüber."
 
 
 FEHLER_GITTER = (0.1, 0.25, 0.4, 0.45, 0.55, 0.7, 0.85, 1.0, 1.25, 1.5)
@@ -355,13 +355,13 @@ def bruch_text(e) -> str:
 
 
 def fehlerrand_hinweis() -> str:
-    return ("Die Grenze 0,5 ist eine Aussage aus der Literatur (Lesestufe K, Zusammenfassung gelesen); die Demo beweist sie nicht. Sie prüft sie an zwei Stellen: gezielt im Vier-Arten-Fall, dort kippt NJ genau bei e = 1/2 (Gleichstand), "
-            f"und an {ganz(LAEUFE_ZUFALLSBAUM)} Zufallsbäumen mit {N_ZUFALLSBAUM} Arten je Fehlerstufe. Die Zufallsfehler haben zufälliges Vorzeichen und sind deshalb meist weniger schädlich als der gezielte Fehler; "
-            "wie groß der Abstand ist, zeigt die Kurve nur für diese Bäume (gleichverteilte Topologie, Äste Exp, n = 8).")
+    return ("Die Grenze 0,5 stammt von Atteson (1999, hier nach Mihaescu, Levy und Pachter); die Demo beweist sie nicht. Sie prüft sie an zwei Stellen: gezielt im Vier-Arten-Fall, dort kippt NJ genau bei e = 1/2 (Gleichstand), "
+            f"und an {ganz(LAEUFE_ZUFALLSBAUM)} Zufallsbäumen mit {N_ZUFALLSBAUM} Arten je Fehlerstufe. Die Grenze gilt für den schlimmsten Fall; die Zufallsfehler haben zufällige Vorzeichen und sind nicht gezielt gegen den Baum gelegt; "
+            "wie oft NJ dann noch richtig liegt, zeigt die Kurve nur für diese Bäume (gleichverteilte Topologie, Äste Exp, n = 8).")
 
 
 def vier_arten_zeilen():
-    """Der gezielte Fall: [(e, Ausgang)] für e = 2/5, 49/100, 1/2, 51/100, 3/5 (innere Kante i = 1, also i/2 = 1/2)."""
+    """Der gezielte Fall: [(e, Ausgang)] für e = 2/5, 49/100, 1/2, 51/100, 3/5 (innere Kante m = 1, also m/2 = 1/2)."""
     zeilen = []
     for e in RAND_E:
         _, ausgaenge = vier_arten_rand(e)
@@ -425,8 +425,7 @@ def grenzen_tabelle() -> str:
         f"| **Die Zahl der Arten bleibt klein.** Live bis 12 Arten, eingefroren bis 24. | Bei 24 Arten und 1000 Positionen finden beide den Baum seltener (UPGMA {dz(s24.acc_u, 3)}, NJ {dz(s24.acc_n, 3)}, {ganz(s24.R)} Läufe); "
         f"bei 200 Positionen ohne Uhr liegt NJ bei {dz(s24o.acc_n, 3)}. Größere Bäume sind nicht gemessen. | Experiment 5. |\n"
         "| **Die Sequenzen folgen Jukes–Cantor** (gleiche Rate an allen Positionen, vier Zustände, keine Einfügungen oder Löschungen). | Echte Daten haben Ratenunterschiede zwischen Positionen und Einfügungen; was das ändert, ist nicht gemessen. | Nicht geprüft. |\n"
-        "| **Nur zwei Verfahren.** Parsimonie (sparsamster Baum) und Maximum Likelihood sind nicht gebaut. | Über sie sagt die Demo nichts. Dass das beste Ergebnis einer Zielfunktion nicht der wahre Baum sein muss, zeigt schon hier die Genauigkeit unter 1: "
-        "Optimum ist nicht notwendig Wahrheit (zur Zielfunktion von Dasgupta: Literatur, hier nicht nachgemessen). | Nicht gebaut. |\n"
+        "| **Nur zwei Verfahren.** Parsimonie (sparsamster Baum) und Maximum Likelihood sind nicht gebaut. | Über sie sagt die Demo nichts, auch nicht darüber, ob das beste Ergebnis ihrer Zielfunktion der wahre Baum ist. | Nicht gebaut. |\n"
         "| **Kingman-Bäume sind erfundene Stammbäume mit Uhr.** Die Bäume der Demo `galton-watson-demo` (Verzweigungsprozess, Wurzelbäume mit Kinderzahlen) sind ein anderes Modell. | "
         "Hier wird nur die Kingman-Koaleszenz benutzt; was bei anderen Baummodellen (z. B. Verzweigungsbäumen) gilt, ist nicht gemessen. | Verweis, nicht gemessen. |\n"
     )

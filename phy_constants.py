@@ -15,7 +15,7 @@ DEFAULT_L = 1000
 SEED_MAX, DEFAULT_SEED, DEFAULT_TIE = 999999, 395, 7
 # --- Abschnitt 2: Toleranz der Vierpunktbedingung in Vielfachen der mittleren Astlänge
 EPS_MIN, EPS_MAX, EPS_STEP, DEFAULT_EPS = 0.0, 1.0, 0.05, 0.0
-# --- Abschnitt 3: kleinster Fall (Astlängen p, q und innere Kante i)
+# --- Abschnitt 3: kleinster Fall (Astlängen p, q und innere Kante m, im Code i)
 PQI_MIN, PQI_MAX, PQI_STEP = 0.05, 2.0, 0.05
 DEFAULT_P, DEFAULT_Q, DEFAULT_I = 1.0, 0.1, 0.1
 # --- Abschnitt 5: eingefrorene Streuungskurven

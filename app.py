@@ -119,7 +119,7 @@ with st.sidebar:
     st.markdown("**3 · Vier Arten (kleinster Fall)**")
     p3 = st.slider("Lange Äste p (an A und C)", *bounds("p3_slider"), key="p3_slider", step=C.PQI_STEP, help="Länge der Äste zu A und C.")
     q3 = st.slider("Kurze Äste q (an B und D)", *bounds("q3_slider"), key="q3_slider", step=C.PQI_STEP, help="Länge der Äste zu B und D.")
-    i3 = st.slider("Innere Kante i", *bounds("i3_slider"), key="i3_slider", step=C.PQI_STEP, help="UPGMA liegt falsch genau dann, wenn |p − q| größer als i ist.")
+    i3 = st.slider("Innere Kante m", *bounds("i3_slider"), key="i3_slider", step=C.PQI_STEP, help="UPGMA liegt falsch genau dann, wenn |p − q| größer als m ist.")
     st.markdown("**5 · Eingefrorene Kurven**")
     kurve5 = st.selectbox("Kurve", C.KURVEN5, key="kurve5_select", help="Genauigkeit gegen die Streuung σ der Äste bzw. der Raten; die Zellen sind vorab gerechnet.")
     st.markdown("**6 · Fehler in den Abständen**")
@@ -167,7 +167,7 @@ st.markdown("---")
 # ====================================================================================================================== 2 Vierpunktbedingung
 
 st.subheader("🔬 Experiment 2: Sind die Abstände Baumabstände? (Vierpunktbedingung)")
-st.caption("Abstände stammen genau dann aus einem Baum, wenn für je vier Arten die zwei größten der drei Paarsummen gleich sind (Vierpunktbedingung; aus der Literatur, Lesestufe K, Buneman). Hier werden dieselben Läufe wie in Experiment 1 geprüft; "
+st.caption("Abstände, die die Dreiecksungleichung erfüllen, stammen genau dann aus einem Baum (mit nichtnegativen Astlängen), wenn für je vier Arten die zwei größten der drei Paarsummen gleich sind (Vierpunktbedingung; Pachter und Sturmfels, Satz 13). Hier werden dieselben Läufe wie in Experiment 1 geprüft; "
            "mit Toleranz ε darf die Abweichung dieser beiden Summen bis ε mal die mittlere Astlänge betragen.")
 vp = _vierpunkt(zelle, settings.eps)
 v1, v2, v3 = st.columns(3)
@@ -183,8 +183,8 @@ st.markdown("---")
 # ====================================================================================================================== 3 Kleinfall
 
 st.subheader("🔬 Experiment 3: Der kleinste Fall: vier Arten, von Hand nachrechenbar")
-st.caption("Wahrer Baum AB|CD: lange Äste p an A und C, kurze Äste q an B und D, innere Kante i. Die Abstände sind exakt (Brüche), also gilt die Vierpunktbedingung und NJ findet den Baum. "
-           "UPGMA verbindet zuerst das Paar mit dem kleinsten Abstand und liegt falsch genau dann, wenn |p − q| > i ist; bei Gleichheit entscheidet das Los.")
+st.caption("Wahrer Baum AB|CD: lange Äste p an A und C, kurze Äste q an B und D, innere Kante m. Die Abstände sind exakt (Brüche), also gilt die Vierpunktbedingung und NJ findet den Baum. "
+           "UPGMA verbindet zuerst das Paar mit dem kleinsten Abstand und liegt falsch genau dann, wenn |p − q| > m ist; bei Gleichheit entscheidet das Los.")
 kf = EV.analyse_kleinfall(settings)
 st.plotly_chart(V.build_kleinfall(kf), width="stretch", key="kleinfall")
 st.dataframe(
@@ -245,9 +245,9 @@ st.markdown("---")
 # ====================================================================================================================== 6 Fehlerrand
 
 st.subheader("🔬 Experiment 6: Wie viel Fehler verträgt Neighbor-Joining?")
-st.caption("Aus der Literatur (Atteson, Lesestufe K: Zusammenfassung gelesen): NJ findet den richtigen Baum, wenn jeder Abstand um weniger als die Hälfte der kürzesten Astlänge vom wahren Wert abweicht. "
+st.caption("Nach Atteson (1999, hier nach Mihaescu, Levy und Pachter): NJ findet den richtigen Baum, wenn jeder Abstand um weniger als die Hälfte der kürzesten Astlänge vom wahren Wert abweicht. "
            "Die Demo prüft das nur: erst an einem gezielt gebauten Fall mit vier Arten (exakt, Brüche), dann an Zufallsbäumen mit Fehlern der Größe e mal kürzester Ast.")
-st.markdown("**Vier Arten, Fehler gezielt gegen den wahren Baum** (innere Kante i = 1, also i/2 = 1/2; Äste 3, 2, 3, 2):")
+st.markdown("**Vier Arten, Fehler gezielt gegen den wahren Baum** (innere Kante m = 1, also m/2 = 1/2; Äste 3, 2, 3, 2):")
 st.dataframe([{"Fehler e": EV.bruch_text(e), "NJ": text_} for e, text_ in EV.vier_arten_zeilen()], hide_index=True, width="stretch")
 with st.spinner(f"Rechne {EV.ganz(EV.LAEUFE_ZUFALLSBAUM)} Zufallsbäume je Fehlerstufe …"):
     fr = _fehlerrand(float(settings.e6), settings.seed, settings.tie_seed)
@@ -278,10 +278,10 @@ with st.expander("📐 Mathematische Formulierung"):
 | $d_{ij}$, $S_i$ | Abstand der Arten $i$, $j$; Zeilensumme $S_i = \sum_k d_{ik}$ |
 | $r$ | Zahl der Gruppen im aktuellen Schritt |
 | $\tau$, $\bar\ell$ | Stärke des Gauß-Rauschens; mittlere Astlänge (Gesamtlänge geteilt durch $2n-3$) |
-| $L$, $p$ | Zahl der Positionen; Anteil verschiedener Positionen zweier Sequenzen |
+| $L$, $f$ | Zahl der Positionen; Anteil verschiedener Positionen zweier Sequenzen |
 | $R$ | Zahl der Läufe |
 
-**Vierpunktbedingung** (aus der Literatur, Lesestufe K): Abstände sind genau dann Baumabstände, wenn von den drei Summen für je vier Arten die zwei größten gleich sind.
+**Vierpunktbedingung** (Pachter und Sturmfels, Satz 13): Abstände, die die Dreiecksungleichung erfüllen, sind genau dann Baumabstände, wenn von den drei Summen für je vier Arten die zwei größten gleich sind.
 
 $$d_{ij} + d_{kl} \;\le\; \max\bigl(d_{ik} + d_{jl},\; d_{il} + d_{jk}\bigr) \quad \text{für alle } i, j, k, l .$$
 
@@ -293,15 +293,15 @@ $$d(A \cup B,\, C) = \frac{|A|\, d(A, C) + |B|\, d(B, C)}{|A| + |B|} .$$
 
 $$Q_{ij} = (r - 2)\, d_{ij} - S_i - S_j .$$
 
-**Kleinster Fall** (vier Arten, Baum $AB|CD$, Äste $p$ an $A$, $C$, Äste $q$ an $B$, $D$, innere Kante $i$): die Abstände sind
+**Kleinster Fall** (vier Arten, Baum $AB|CD$, Äste $p$ an $A$, $C$, Äste $q$ an $B$, $D$, innere Kante $m$): die Abstände sind
 
-$$d_{AB} = d_{CD} = p + q, \qquad d_{AC} = 2p + i, \qquad d_{BD} = 2q + i, \qquad d_{AD} = d_{BC} = p + q + i ,$$
+$$d_{AB} = d_{CD} = p + q, \qquad d_{AC} = 2p + m, \qquad d_{BD} = 2q + m, \qquad d_{AD} = d_{BC} = p + q + m ,$$
 
-und UPGMA verbindet ein falsches Paar genau dann, wenn $|p - q| > i$ ist (bei Gleichheit entscheidet das Los); NJ findet den Baum in jedem Fall.
+und UPGMA verbindet ein falsches Paar genau dann, wenn $|p - q| > m$ ist (bei Gleichheit entscheidet das Los); NJ findet den Baum in jedem Fall.
 
-**Jukes–Cantor** (Abstand aus dem Anteil $p$ verschiedener Positionen; ab $p \ge 0{,}74$ auf $0{,}74$ gekappt):
+**Jukes–Cantor** (Abstand aus dem Anteil $f$ verschiedener Positionen; ab $f \ge 0{,}74$ auf $0{,}74$ gekappt):
 
-$$d = -\tfrac{3}{4} \ln\!\Bigl(1 - \tfrac{4}{3}\, p\Bigr) .$$
+$$d = -\tfrac{3}{4} \ln\!\Bigl(1 - \tfrac{4}{3}\, f\Bigr) .$$
 
 **Zahl der Topologien** ungewurzelter binärer Bäume mit $n$ beschrifteten Blättern (nicht $n^{n-2}$, das zählt beschriftete Bäume):
 
@@ -319,15 +319,15 @@ $$\mathbb{E}\!\left[\frac{\mathrm{RF}}{2(n-3)}\right] = 1 - \frac{1}{n-3} \sum_{
 
 $$\mathrm{SE}(\hat a) = \sqrt{\frac{\hat a\,(1-\hat a)}{R}}, \qquad z = \frac{\bar d}{\mathrm{SE}(\bar d)}, \qquad \text{belegt} \iff |z| \ge 2 .$$
 
-**Grenze von Atteson** (Literatur, Lesestufe K; die Demo prüft sie nur): NJ liefert die richtige Topologie, wenn
+**Grenze von Atteson** (1999, hier nach Mihaescu, Levy und Pachter; die Demo prüft sie nur): NJ liefert die richtige Topologie, wenn
 
 $$\max_{i,j} \bigl|\hat d_{ij} - d_{ij}\bigr| \;<\; \tfrac12 \, \ell_{\min} ,$$
 
 mit der Länge $\ell_{\min}$ der kürzesten Kante.
 
-**Literatur** (aus der Literatur, nur Zusammenfassungen gelesen, vor einer Veröffentlichung am Original zu prüfen): Sokal und Michener (1958), UPGMA; Saitou und Nei (1987), Neighbor-Joining; Buneman, Vierpunktbedingung (Jahr je nach Quelle 1971 oder 1974);
-Atteson, Fehlergrenze von NJ (Zeitschrift 1999, Konferenz 1997). Das Sequenzmodell von Jukes und Cantor, die Kingman-Koaleszenz und der Robinson–Foulds-Abstand sind Lehrbuchbegriffe; ihre Jahreszahlen sind hier nicht belegt und deshalb nicht genannt.
-Die Messungen und Zählungen dieser Demo sind eigene Umsetzungen.
+**Literatur** (gelesen): Gascuel und Steel, „Neighbor-Joining Revealed“, Mol. Biol. Evol. 23(11), 1997–2000 (2006): Auswahlkriterium, Längen- und Reduktionsformel von NJ in der Fassung von Studier und Keppler, die mit der von Saitou und Nei (1987) gleichwertig ist.
+Mihaescu, Levy und Pachter, „Why neighbor-joining works“ (arXiv cs/0602041): Fehlergrenze von Atteson (1999). Pachter und Sturmfels, „The Mathematics of Phylogenomics“ (arXiv math/0409132): Vierpunktbedingung.
+Saitou und Nei sowie Atteson sind nach diesen Arbeiten zitiert, nicht selbst gelesen. Die Messungen und Zählungen dieser Demo sind eigene Umsetzungen.
         """
     )
 
